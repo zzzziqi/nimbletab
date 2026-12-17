@@ -29,7 +29,7 @@ It installs the app, checks it, and tells you which two switches to flip in Syst
 curl -fsSL https://raw.githubusercontent.com/zzzziqi/nimbletab/main/install.sh | bash
 ```
 
-**Or download [NimbleTab.dmg](https://github.com/zzzziqi/nimbletab/releases/latest/download/NimbleTab.dmg)** and drag it into Applications. NimbleTab is not registered with Apple yet, so macOS stops it the first time. Open System Settings > Privacy & Security, scroll down, and click **Open Anyway**. The two ways above skip this step.
+**Or download [NimbleTab.dmg](https://github.com/zzzziqi/nimbletab/releases/latest/download/NimbleTab.dmg)** and drag it into Applications. It is signed and notarized by Apple.
 
 Then hold <kbd>⌥</kbd> and press <kbd>Tab</kbd>. To use <kbd>⌘</kbd> <kbd>Tab</kbd> instead, pick it in the menu bar.
 

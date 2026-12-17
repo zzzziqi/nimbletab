@@ -29,7 +29,7 @@
 curl -fsSL https://raw.githubusercontent.com/zzzziqi/nimbletab/main/install.sh | bash
 ```
 
-**或者下载 [NimbleTab.dmg](https://github.com/zzzziqi/nimbletab/releases/latest/download/NimbleTab.dmg)**，拖进“应用程序”。NimbleTab 还没有向苹果登记，所以第一次打开会被系统拦下。打开“系统设置 > 隐私与安全性”，往下滚，点**仍要打开**。用上面两种方式安装不需要这一步。
+**或者下载 [NimbleTab.dmg](https://github.com/zzzziqi/nimbletab/releases/latest/download/NimbleTab.dmg)**，拖进“应用程序”。已签名并通过苹果公证，可以直接打开。
 
 装好后按住 <kbd>⌥</kbd> 再按 <kbd>Tab</kbd>。想换成 <kbd>⌘</kbd> <kbd>Tab</kbd>，在菜单栏里选。
 

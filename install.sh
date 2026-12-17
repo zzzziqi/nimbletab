@@ -32,6 +32,8 @@ main() {
   [ -n "$want" ] && [ "$want" = "$got" ] || die "checksum does not match, nothing was installed"
   ditto -xk "$tmp/NimbleTab.zip" "$tmp/new"
   codesign --verify --strict "$tmp/new/NimbleTab.app" || die "the app is damaged, nothing was installed"
+  # Versions before 0.1.2 carry no Developer ID, so they install only when asked for by number.
+  [ -n "${NIMBLETAB_VERSION:-}" ] || codesign --verify -R='anchor apple generic and certificate leaf[subject.OU] = "C5GL6KSR3Z"' "$tmp/new/NimbleTab.app" 2> /dev/null || die "the app is not signed by the author, nothing was installed"
 
   mkdir -p "$dir"; [ -w "$dir" ] || die "cannot write to $dir; set NIMBLETAB_DIR=\$HOME/Applications"
   if [ -z "${NIMBLETAB_NO_OPEN:-}" ]; then stop; fi

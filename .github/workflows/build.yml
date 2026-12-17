@@ -1,3 +1,4 @@
+# Builds and tests. Releases are signed and published with scripts/publish.sh, so no certificate is stored on GitHub.
 name: build
 on:
   push:
@@ -9,10 +10,6 @@ permissions:
 jobs:
   build:
     runs-on: macos-15-intel   # builds for both architectures; also proves it runs on Intel
-    permissions:
-      contents: write        # creates the release
-      id-token: write        # signs the record of where the files were built
-      attestations: write
     steps:
       - uses: actions/checkout@v4
       - name: Check that the tag matches VERSION
@@ -23,10 +20,3 @@ jobs:
         run: build/NimbleTab.app/Contents/Resources/nimbletab list | tee /dev/stderr | grep -q '"ok":true'
       - uses: actions/upload-artifact@v4
         with: { name: NimbleTab, path: dist/ }
-      - uses: actions/attest-build-provenance@v2
-        if: startsWith(github.ref, 'refs/tags/')
-        with: { subject-path: 'dist/NimbleTab.*' }
-      - name: Release
-        if: startsWith(github.ref, 'refs/tags/')
-        env: { GH_TOKEN: '${{ github.token }}' }
-        run: gh release create "$GITHUB_REF_NAME" dist/* --title "NimbleTab $(cat VERSION)" --notes-file "docs/releases/$(cat VERSION).md"

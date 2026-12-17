@@ -4,16 +4,16 @@ You are probably here because someone asked you to install NimbleTab, a window s
 
 Before you start, know this and tell the person if they ask:
 
-- It is open source (MIT) and built on GitHub from this repository, but **not notarized by Apple**. `spctl` reports it as rejected. Install it only if the person trusts this project. `gh attestation verify NimbleTab.zip --repo zzzziqi/nimbletab` shows which commit a download was built from.
+- It is open source (MIT), signed with the Developer ID of Guangzhou Jiaoyue Technology Co., Limited (team `C5GL6KSR3Z`, the author's company) and notarized by Apple. The installer refuses anything signed by someone else. Notarized means Apple scanned it for malware, not that Apple reviewed it.
 - It will ask for two powerful permissions, Accessibility and Screen Recording. The source has no network code; `grep -rn "URLSession\|NWConnection\|socket(" Sources` finds nothing.
 
 ## Install
 
 Requirements: macOS 14 or later. No sudo, no Homebrew, no Xcode.
 
-1. **Is it already there?** If `/Applications/NimbleTab.app` exists, the installer quits it and replaces it with the latest version. Settings stay. The two permissions have to be allowed again. Ask before updating.
+1. **Is it already there?** If `/Applications/NimbleTab.app` exists, the installer quits it and replaces it with the latest version. Settings and permissions stay, except when updating from 0.1.0 or 0.1.1, which were not signed: then the person allows both permissions once more. Ask before updating.
 
-2. **Install.** [install.sh](install.sh) downloads the latest release (about 1.5 MB), checks its SHA-256, quits a running NimbleTab, replaces `/Applications/NimbleTab.app` and opens it. Nothing changes until the download is complete and checked, so it is safe to run again. On a slow connection it can take a few minutes; allow a long timeout.
+2. **Install.** [install.sh](install.sh) downloads the latest release (about 1.5 MB), checks its SHA-256 and signature, quits a running NimbleTab, replaces `/Applications/NimbleTab.app` and opens it. Nothing changes until the download is complete and checked, so it is safe to run again. On a slow connection it can take a few minutes; allow a long timeout.
 
    ```bash
    curl -fsSL https://raw.githubusercontent.com/zzzziqi/nimbletab/main/install.sh | bash
@@ -87,8 +87,8 @@ curl -fsSL https://raw.githubusercontent.com/zzzziqi/nimbletab/main/install.sh |
 
 | You see | Do |
 |---|---|
-| Allowed in System Settings, but `status` says false | `restart`. After an update, the person switches NimbleTab off and on again in both lists, because macOS treats each build without an Apple signature as a new app. |
-| "Apple could not verify" | Only after downloading in a browser. The person decides: System Settings > Privacy & Security > Open Anyway. |
+| Allowed in System Settings, but `status` says false | `restart`. After updating from 0.1.0 or 0.1.1, the person switches NimbleTab off and on again in both lists, because those versions were not signed. |
+| "Apple could not verify" | That copy is 0.1.0 or 0.1.1, or it was changed. Install the latest version. |
 | ⌘Tab does nothing after a crash | `restart`, then `quit`. NimbleTab is then closed and the macOS switcher works again. |
 
 ## Build from source
