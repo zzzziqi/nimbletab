@@ -25,9 +25,9 @@ main() {
 
   base="$repo/latest/download"; [ -z "${NIMBLETAB_VERSION:-}" ] || base="$repo/download/$NIMBLETAB_VERSION"
   tmp="$(mktemp -d)"; trap "rm -rf '$tmp'" EXIT
-  echo "Downloading NimbleTab…"
-  curl -fsSL "$base/NimbleTab.zip" -o "$tmp/NimbleTab.zip" || die "download failed: $base/NimbleTab.zip"
-  curl -fsSL "$base/SHA256SUMS" -o "$tmp/SHA256SUMS" || die "download failed: $base/SHA256SUMS"
+  echo "Downloading NimbleTab, about 1.5 MB. Nothing is changed until it has arrived and been checked."
+  curl -fsSL --retry 3 "$base/NimbleTab.zip" -o "$tmp/NimbleTab.zip" || die "download failed: $base/NimbleTab.zip"
+  curl -fsSL --retry 3 "$base/SHA256SUMS" -o "$tmp/SHA256SUMS" || die "download failed: $base/SHA256SUMS"
   want="$(awk '$2 == "NimbleTab.zip" {print $1}' "$tmp/SHA256SUMS")"; got="$(shasum -a 256 "$tmp/NimbleTab.zip" | cut -d' ' -f1)"
   [ -n "$want" ] && [ "$want" = "$got" ] || die "checksum does not match, nothing was installed"
   ditto -xk "$tmp/NimbleTab.zip" "$tmp/new"
@@ -38,7 +38,7 @@ main() {
   rm -rf "$app"; ditto "$tmp/new/NimbleTab.app" "$app"
   if [ -z "${NIMBLETAB_NO_OPEN:-}" ]; then open -g "$app"; fi
   echo "Installed $app ($(defaults read "$app/Contents/Info" CFBundleShortVersionString))"
-  echo "Next: allow Accessibility and Screen Recording when macOS asks, then hold ⌥ and press Tab."
+  echo "Next: turn on NimbleTab in System Settings > Privacy & Security, under Accessibility and Screen Recording. Then hold ⌥ and press Tab."
   echo "Check: $command status"
 }
 

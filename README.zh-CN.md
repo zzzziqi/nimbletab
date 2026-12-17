@@ -72,7 +72,7 @@ curl -fsSL https://raw.githubusercontent.com/zzzziqi/nimbletab/main/install.sh |
 alias nimbletab=/Applications/NimbleTab.app/Contents/Resources/nimbletab
 
 nimbletab status         # {"ok":true,"ready":true,"trigger":"option","permissions":{…}}
-nimbletab list           # 所有窗口：编号、应用、标题、状态、位置
+nimbletab list           # 所有窗口：编号、应用、状态、位置；加 --titles 才有标题
 nimbletab focus 4921     # 把这个窗口调到最前面
 nimbletab use command    # 接管 ⌘Tab；use option 还回去
 ```

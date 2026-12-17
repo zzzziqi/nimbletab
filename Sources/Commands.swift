@@ -27,8 +27,8 @@ enum Commands {
             // These run with the caller's own permissions. Started through LaunchServices they would run with ours,
             // and any program could read window titles through us.
             guard getppid() != 1 else { return fail("\(arguments[0]): run the nimbletab command directly") }
-            arguments[0] == "list" ? list(switcher) : focus(arguments.dropFirst().first.flatMap(CGWindowID.init), switcher)
-        default: fail("usage: nimbletab status | permissions | use option|command | login on|off | list | focus <id> | restart | quit")
+            arguments[0] == "list" ? list(switcher, withTitles: arguments.contains("--titles")) : focus(arguments.dropFirst().first.flatMap(CGWindowID.init), switcher)
+        default: fail("usage: nimbletab status | permissions | use option|command | login on|off | list [--titles] | focus <id> | restart | quit")
         }
     }
 
@@ -41,15 +41,17 @@ enum Commands {
                 "permissions": ["accessibility": control, "screenRecording": screen], "ready": !mine.isEmpty && control && screen, "otherSwitchersRunning": others]
     }
 
-    private static func list(_ switcher: Switcher) {
+    /// Titles only on request: an agent that lists windows may pass everything it reads to a remote model.
+    private static func list(_ switcher: Switcher, withTitles: Bool) {
         let titles = CGPreflightScreenCaptureAccess(), shown = switcher.source.visible(titlesAvailable: titles)
         switcher.source.loadHidden(excluding: shown) { hidden in
             let windows = (shown + hidden).filter { !$0.isApp }.map { w -> [String: Any] in
                 let state = w.mark == .minimized ? "minimized" : w.mark == .hidden ? "hidden" : w.onScreen ? "visible" : "otherSpace"
-                return ["id": w.id, "app": switcher.source.app(w.pid).name, "pid": w.pid, "title": titles ? w.title : NSNull(), "state": state,
+                return ["id": w.id, "app": switcher.source.app(w.pid).name, "pid": w.pid, "state": state,
                         "frame": [w.frame.minX, w.frame.minY, w.frame.width, w.frame.height].map { Int($0) }]
+                    .merging(withTitles ? ["title": titles ? w.title : NSNull()] : [:]) { $1 }
             }
-            answer(["titlesReadable": titles, "windows": windows])
+            answer(["windows": windows])
         }
     }
 

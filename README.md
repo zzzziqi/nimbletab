@@ -72,7 +72,7 @@ Measured on an M2 Pro with macOS 27.3. [How, and what it does not show](docs/ben
 alias nimbletab=/Applications/NimbleTab.app/Contents/Resources/nimbletab
 
 nimbletab status         # {"ok":true,"ready":true,"trigger":"option","permissions":{…}}
-nimbletab list           # every window: id, app, title, state, frame
+nimbletab list           # every window: id, app, state, frame; add --titles for titles
 nimbletab focus 4921     # bring exactly that window forward
 nimbletab use command    # take over ⌘Tab; "use option" gives it back
 ```

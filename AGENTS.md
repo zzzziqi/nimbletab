@@ -1,76 +1,95 @@
 # NimbleTab for agents
 
-You are probably here because someone asked you to install NimbleTab, a window switcher for macOS (hold ⌥, press Tab). Do the steps in order. Every `nimbletab` command prints one line of JSON with an `ok` field and exits with 1 when `ok` is false.
+You are probably here because someone asked you to install NimbleTab, a window switcher for macOS (hold ⌥, press Tab). Do the steps in order.
+
+Before you start, know this and tell the person if they ask:
+
+- It is open source (MIT) and built on GitHub from this repository, but **not notarized by Apple**. `spctl` reports it as rejected. Install it only if the person trusts this project. `gh attestation verify NimbleTab.zip --repo zzzziqi/nimbletab` shows which commit a download was built from.
+- It will ask for two powerful permissions, Accessibility and Screen Recording. The source has no network code; `grep -rn "URLSession\|NWConnection\|socket(" Sources` finds nothing.
 
 ## Install
 
 Requirements: macOS 14 or later. No sudo, no Homebrew, no Xcode.
 
-1. Install. Read [install.sh](install.sh) first if you want to know what it does: it downloads the latest release from GitHub, checks its SHA-256, copies the app to `/Applications` and opens it.
+1. **Is it already there?** If `/Applications/NimbleTab.app` exists, the installer quits it and replaces it with the latest version. Settings stay. The two permissions have to be allowed again. Ask before updating.
+
+2. **Install.** [install.sh](install.sh) downloads the latest release (about 1.5 MB), checks its SHA-256, quits a running NimbleTab, replaces `/Applications/NimbleTab.app` and opens it. Nothing changes until the download is complete and checked, so it is safe to run again. On a slow connection it can take a few minutes; allow a long timeout.
 
    ```bash
    curl -fsSL https://raw.githubusercontent.com/zzzziqi/nimbletab/main/install.sh | bash
    ```
 
-   If `/Applications` is not writable, run it as `curl … | NIMBLETAB_DIR="$HOME/Applications" bash`.
-
-2. Check it.
+   If `/Applications` is not writable, install for this user only:
 
    ```bash
-   /Applications/NimbleTab.app/Contents/Resources/nimbletab status
+   export NIMBLETAB_DIR="$HOME/Applications"
+   curl -fsSL https://raw.githubusercontent.com/zzzziqi/nimbletab/main/install.sh | bash
    ```
 
-   `"running":true` means it is installed and started. `permissions` will still be false.
-
-3. Ask macOS for the two permissions. This opens System Settings at the right page.
+3. **Set a shortcut for the commands below.** Use the folder from step 2 if you changed it.
 
    ```bash
-   /Applications/NimbleTab.app/Contents/Resources/nimbletab permissions
+   nimbletab="/Applications/NimbleTab.app/Contents/Resources/nimbletab"
+   "$nimbletab" status
    ```
 
-   **Only the person at the Mac can allow them. Do not try to click the switches or edit the TCC database.** Tell them, in their language:
-   - Accessibility: lets NimbleTab bring the chosen window to the front.
-   - Screen Recording: lets it show window titles and previews. NimbleTab has no network code.
-   - In System Settings > Privacy & Security, turn on NimbleTab under both.
+   Expect `"running":true`. If it is false, run `open -g /Applications/NimbleTab.app` and check again. Both `permissions` are still false.
 
-4. When they say it is done, restart it, because macOS applies Screen Recording to newly started apps only. Then check again.
+4. **Ask macOS for the permissions.**
 
    ```bash
-   /Applications/NimbleTab.app/Contents/Resources/nimbletab restart
-   /Applications/NimbleTab.app/Contents/Resources/nimbletab status
+   "$nimbletab" permissions
+   ```
+
+   This adds NimbleTab to both lists and opens System Settings at the first one that is missing. **Only the person at the Mac can allow them. Do not click the switches for them and do not edit the TCC database.** Tell them, in their language, to open System Settings > Privacy & Security and turn on NimbleTab under:
+   - **Accessibility**, so it can bring the chosen window to the front
+   - **Screen Recording** (also called Screen & System Audio Recording), so it can show window titles and previews
+
+   If NimbleTab is missing from a list, they can add it there with the + button.
+
+5. **When they say it is done, restart and check.** macOS applies Screen Recording to newly started apps only.
+
+   ```bash
+   "$nimbletab" restart
+   "$nimbletab" status
    ```
 
    The installation is complete when `"ready":true`. Tell them: hold ⌥, press Tab, let go to switch.
 
-## Ask before you change these
+## Commands
 
-| What | Command |
+Each prints one line of JSON on stdout with `ok`, and exits with 1 when `ok` is false.
+
+| Command | What it does |
 |---|---|
-| Use ⌘Tab instead of ⌥Tab. Replaces the macOS app switcher while NimbleTab runs. | `nimbletab use command` (back: `nimbletab use option`) |
-| Start at login | `nimbletab login on` (or `off`) |
-| Remove everything | `curl -fsSL https://raw.githubusercontent.com/zzzziqi/nimbletab/main/install.sh \| bash -s -- --uninstall` |
+| `status` | Reads `version`, `path`, `running`, `trigger` (`option` or `command`), `opensAtLogin`, `permissions`, `ready` (running and both permissions allowed) and `otherSwitchersRunning`. Starts a second, invisible copy for a moment to ask macOS. |
+| `permissions` | See step 4. |
+| `restart`, `quit` | Every running copy of NimbleTab. Quitting hands ⌘Tab back to macOS. |
+| `use command` | **Ask first.** Takes over ⌘Tab, replacing the macOS app switcher while NimbleTab runs. `use option` goes back. |
+| `login on` | **Ask first.** Starts it at login. `login off` stops that. |
+| `list` | Open windows: `id`, `app`, `pid`, `state` (`visible`, `minimized`, `hidden`, `otherSpace`), `frame`. No titles. |
+| `list --titles` | The same with window titles. **Titles are private**: mail subjects, document names, chats. If you run on a remote model, reading them sends them there. Use it only when the task needs titles. |
+| `focus <id>` | Brings exactly that window forward, also from another desktop or the Dock. |
 
-If `otherSwitchersRunning` is not empty, another switcher such as AltTab may hold the same shortcut. Say so and let the person choose which one to keep. Do not quit or uninstall it yourself.
+`list` and `focus` use the permissions of the terminal they run in, never NimbleTab's. Without Screen Recording for that terminal, titles are `null`.
 
-## Control windows
+If `otherSwitchersRunning` is not empty, another switcher such as AltTab may hold the same shortcut. Say so and let the person choose. Do not quit or uninstall it yourself.
 
-`nimbletab` below is `/Applications/NimbleTab.app/Contents/Resources/nimbletab`.
+## Uninstall
+
+Ask first. This removes the app, its settings and its permissions. Set `NIMBLETAB_DIR` again if you used it.
 
 ```bash
-nimbletab list          # {"ok":true,"titlesReadable":true,"windows":[{"id":4921,"app":"Orbit","title":"…","state":"visible","frame":[0,38,1280,940],"pid":812}]}
-nimbletab focus 4921    # brings exactly that window forward, also from another Space or the Dock
+curl -fsSL https://raw.githubusercontent.com/zzzziqi/nimbletab/main/install.sh | bash -s -- --uninstall
 ```
-
-`state` is `visible`, `minimized`, `hidden` or `otherSpace`. `list` and `focus` use the permissions of the terminal they run in, never NimbleTab's, so titles are `null` unless that terminal may record the screen. Window titles are private: do not send them anywhere.
 
 ## Problems
 
 | You see | Do |
 |---|---|
-| Permissions are on in System Settings but `status` says false | `nimbletab restart`. After an update: switch NimbleTab off and on again in both lists, since each unsigned build counts as a new app. |
-| `"running":false` | `open -g /Applications/NimbleTab.app`, then `status` |
-| "Apple could not verify" | Happens only with a browser download. The person opens System Settings > Privacy & Security and clicks Open Anyway, or you use install.sh. |
-| ⌘Tab does nothing after a crash | `nimbletab restart`, then `nimbletab quit`. Quitting hands ⌘Tab back to macOS. |
+| Allowed in System Settings, but `status` says false | `restart`. After an update, the person switches NimbleTab off and on again in both lists, because macOS treats each build without an Apple signature as a new app. |
+| "Apple could not verify" | Only after downloading in a browser. The person decides: System Settings > Privacy & Security > Open Anyway. |
+| ⌘Tab does nothing after a crash | `restart`, then `quit`. NimbleTab is then closed and the macOS switcher works again. |
 
 ## Build from source
 
