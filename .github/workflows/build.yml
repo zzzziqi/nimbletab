@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-15-intel   # builds for both architectures; also proves it runs on Intel
     permissions:
       contents: write        # creates the release
       id-token: write        # signs the record of where the files were built

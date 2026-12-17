@@ -9,9 +9,9 @@ app=build/NimbleTab.app
 rm -rf dist build/dmg; mkdir -p dist build/dmg
 notarize() { xcrun notarytool submit "$1" --keychain-profile "$NIMBLETAB_NOTARY" --wait; }
 if [ -n "${NIMBLETAB_NOTARY:-}" ]; then
-  ditto -ck --keepParent "$app" build/notarize.zip; notarize build/notarize.zip; xcrun stapler staple "$app"
+  ditto -ck --norsrc --noextattr --keepParent "$app" build/notarize.zip; notarize build/notarize.zip; xcrun stapler staple "$app"
 fi
-ditto -ck --keepParent "$app" dist/NimbleTab.zip
+ditto -ck --norsrc --noextattr --keepParent "$app" dist/NimbleTab.zip
 ditto "$app" build/dmg/NimbleTab.app
 ln -s /Applications build/dmg/Applications
 [ -n "${NIMBLETAB_NOTARY:-}" ] || cp scripts/dmg-note.txt "build/dmg/Blocked by macOS？ 打不开看这里.txt"
