@@ -1,0 +1,15 @@
+name: Bug
+description: A window is missing, wrong, or does not come to the front
+body:
+  - type: textarea
+    attributes: { label: What happened, description: Which app, and was the window minimized, hidden, full screen or on another desktop? }
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: Status
+      description: "Output of /Applications/NimbleTab.app/Contents/Resources/nimbletab status (it contains no window titles)"
+      render: json
+    validations: { required: true }
+  - type: input
+    attributes: { label: macOS version and Mac model }
+    validations: { required: true }

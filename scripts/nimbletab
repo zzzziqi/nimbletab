@@ -1,0 +1,14 @@
+#!/bin/bash
+# The nimbletab command, shipped inside the app at Contents/Resources/nimbletab. Prints one line of JSON.
+app="$(cd "$(dirname "$(readlink "$0" || echo "$0")")/../.." && pwd)"
+bin="$app/Contents/MacOS/NimbleTab"
+case "${1:-}" in
+  restart) pkill -TERM -x NimbleTab; sleep 1; open -g "$app" && echo '{"ok":true}' ;;
+  quit) pkill -TERM -x NimbleTab; echo '{"ok":true}' ;;
+  status|permissions|use|login)
+    # Through LaunchServices, so macOS answers for NimbleTab and not for the terminal this runs in.
+    out="$(mktemp)"; trap 'rm -f "$out"' EXIT
+    open -g -n -W --stdout "$out" "$app" --args --cli "$@"
+    cat "$out"; grep -q '"ok":true' "$out" ;;
+  *) exec "$bin" --cli "$@" ;;
+esac

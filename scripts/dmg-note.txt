@@ -1,0 +1,19 @@
+NimbleTab is free and open source. It is not registered with Apple yet, so macOS asks you to confirm it once.
+
+1. Drag NimbleTab into Applications and open it. macOS says it could not verify it. Click Done.
+2. Open System Settings > Privacy & Security, scroll down, and click "Open Anyway" next to NimbleTab.
+3. NimbleTab appears in the menu bar. Allow Accessibility and Screen Recording when asked.
+4. Hold Option and press Tab.
+
+This step is not needed if you install from the terminal. See https://github.com/zzzziqi/nimbletab
+
+----------------------------------------------------------------
+
+NimbleTab 免费开源，还没有向苹果登记，所以第一次打开要你确认一下。
+
+1. 把 NimbleTab 拖进“应用程序”，打开它。系统提示无法验证，点“完成”。
+2. 打开“系统设置 > 隐私与安全性”，往下滚，在 NimbleTab 旁边点“仍要打开”。
+3. NimbleTab 出现在菜单栏。系统询问时，允许“辅助功能”和“屏幕录制”。
+4. 按住 Option 再按 Tab。
+
+用终端安装不需要这一步，见 https://github.com/zzzziqi/nimbletab
