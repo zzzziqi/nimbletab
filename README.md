@@ -81,7 +81,7 @@ nimbletab use command    # take over ⌘Tab; "use option" gives it back
 
 ## Good to know
 
-- Needs macOS 14 or later. Tested on macOS 27.3 with Apple silicon. Older versions and Intel Macs should work but [need someone to try them](https://github.com/zzzziqi/nimbletab/issues).
+- Needs macOS 14 or later. Tested on macOS 27.3 with Apple silicon. It also starts on an Intel Mac with macOS 15, but switching there and on older versions [still needs someone to try it](https://github.com/zzzziqi/nimbletab/issues).
 - **Accessibility** brings a window forward, **Screen Recording** shows titles and previews. It works without the second one, showing icons and app names only.
 - Until NimbleTab is registered with Apple, macOS asks for both permissions again after an update.
 - macOS has no public way to list, capture, or focus a single window on another desktop, so NimbleTab uses private system calls, as other switchers do. A macOS update can break one; then that feature switches off and the rest keeps working.

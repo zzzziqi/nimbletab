@@ -81,7 +81,7 @@ nimbletab use command    # 接管 ⌘Tab；use option 还回去
 
 ## 你需要知道的
 
-- 需要 macOS 14 或更新版本。目前只在 macOS 27.3、Apple 芯片上测过。旧系统和 Intel 应该能用，但[需要有人试一下](https://github.com/zzzziqi/nimbletab/issues)。
+- 需要 macOS 14 或更新版本。目前只在 macOS 27.3、Apple 芯片上测过。在 Intel、macOS 15 上能启动，但那上面和旧系统上的切换[还需要有人试一下](https://github.com/zzzziqi/nimbletab/issues)。
 - **辅助功能**用来把窗口调到最前面，**屏幕录制**用来显示标题和预览图。不给第二个也能用，只是只显示图标和应用名。
 - 在向苹果登记之前，每次更新后系统都会重新问你要这两个权限。
 - macOS 没有公开的方法去列出、截取或切换别的桌面上的单个窗口，所以 NimbleTab 和其他切换器一样，用了系统的私有接口。系统更新可能弄坏其中一个，那时对应功能会关掉，其他功能照常。
